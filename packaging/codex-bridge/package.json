@@ -1,0 +1,34 @@
+{
+  "name": "editor-bridge",
+  "displayName": "Moono Codex Bridge",
+  "description": "Connects a Moono workspace to Codex in Docker.",
+  "publisher": "moono",
+  "version": "0.3.0",
+  "engines": {
+    "vscode": "^1.143.0"
+  },
+  "categories": ["Other"],
+  "main": "./extension.cjs",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "moono.connectCodex",
+        "title": "Connect Codex",
+        "category": "Moono"
+      }
+    ],
+    "configuration": {
+      "title": "Moono Codex",
+      "properties": {
+        "moono.codex.container": {
+          "type": "string",
+          "default": "ai-agent",
+          "scope": "machine",
+          "description": "Name of the running Docker container that provides Codex and Node.js."
+        }
+      }
+    }
+  }
+}

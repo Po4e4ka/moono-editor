@@ -1,0 +1,19 @@
+{
+  "name": "moono-editor",
+  "private": true,
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "build:bridge": "node scripts/build_bridge.mjs",
+    "spec": "openspec",
+    "spec:validate": "openspec validate --all --strict"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "2.2.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "zod": "4.6.7"
+  }
+}

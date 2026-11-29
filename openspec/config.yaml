@@ -1,0 +1,7 @@
+schema: spec-driven
+
+context: |
+  Language: Russian
+  Moono Editor uses VSCodium as its Windows desktop editor base.
+  Write artifact content in Russian.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.

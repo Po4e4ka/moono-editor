@@ -1,0 +1,27 @@
+{
+  "name": "workspace-startup",
+  "displayName": "Moono Editor Workspace Startup",
+  "publisher": "moono-editor",
+  "version": "0.2.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.143.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "viewsWelcome": [
+      {
+        "view": "workbench.explorer.emptyView",
+        "contents": "[Connect to WSL](command:openremotewsl.connectUsingDistro)",
+        "when": "isWindows && !remoteName"
+      }
+    ]
+  }
+}

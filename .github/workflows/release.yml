@@ -1,0 +1,39 @@
+name: Publish Windows release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.5'
+      - name: Build and verify the Windows ZIP
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm ci
+          npm run spec:validate
+          /usr/bin/python3 scripts/build_windows.py
+          archive="dist/Moono-Editor-${GITHUB_REF_NAME}-win-x64.zip"
+          notes="releases/${GITHUB_REF_NAME}.md"
+          expected=$(sed -nE 's/^- SHA-256 `([0-9a-f]{64})`\.$/\1/p' "$notes")
+          printf '%s  %s\n' "$expected" "$archive" | sha256sum --check --strict
+          unzip -tq "$archive"
+      - name: Publish the verified archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/Moono-Editor-${GITHUB_REF_NAME}-win-x64.zip" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Moono Editor $GITHUB_REF_NAME" \
+            --notes-file "releases/${GITHUB_REF_NAME}.md"

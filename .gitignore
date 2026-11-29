@@ -1,0 +1,4 @@
+/.agent/
+/.build/
+/dist/
+node_modules/
